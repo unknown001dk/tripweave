@@ -1,0 +1,84 @@
+{
+  "brand": "TripWeave Travel Planner",
+  "networks": [
+    {
+      "name": "tripweave_planner",
+      "front_man": "travel_planner",
+      "hocon": "./tripweave_planner.network.json",
+      "description": "Coordinate with independent Hotel, Transport, Tourism, and Restaurant agentic websites to plan your trip.",
+      "tags": [
+        "agentified-website",
+        "travel",
+        "planner"
+      ],
+      "sample_queries": [
+        "Plan a 3-day trip to Ooty for two people under 18000 INR.",
+        "What travel preferences are currently set on the dashboard?",
+        "Plan a 2-day vegetarian trip to Kodaikanal from Chennai.",
+        "Book my flight and charge my credit card."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083",
+    "http://127.0.0.1:8084"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the four TripWeave partner agentic websites in allowed_peers after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tripweave_planner",
+    "front_man": "travel_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#059669"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tripweave_planner",
+        "front_man": "travel_planner",
+        "aliases": [
+          "tripweave_planner",
+          "travel_planner"
+        ],
+        "url": "tripweave_planner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "collect_travel_preferences",
+      "create_trip_request",
+      "generate_itinerary"
+    ]
+  }
+}

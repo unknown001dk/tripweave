@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tripweave_hotel",
+      "front_man": "hotel_concierge",
+      "aliases": [
+        "tripweave_hotel",
+        "hotel_concierge"
+      ],
+      "url": "tripweave_hotel"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

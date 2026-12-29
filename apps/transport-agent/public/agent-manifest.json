@@ -1,0 +1,78 @@
+{
+  "brand": "TripWeave Transport Agent",
+  "networks": [
+    {
+      "name": "tripweave_transport",
+      "front_man": "transport_coordinator",
+      "hocon": "./tripweave_transport.network.json",
+      "description": "Find and compare bus, train, and private car routes across South India with indicative fares.",
+      "tags": [
+        "agentified-website",
+        "travel",
+        "transport"
+      ],
+      "sample_queries": [
+        "What bus, train, and car options go to Ooty?",
+        "Compare the Nilgiri Mountain Railway and private cab from Coimbatore to Ooty.",
+        "Find train routes from Bengaluru to Chennai under 1200 INR.",
+        "Can you issue a live IRCTC train ticket?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tripweave_transport",
+    "front_man": "transport_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0891b2"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tripweave_transport",
+        "front_man": "transport_coordinator",
+        "aliases": [
+          "tripweave_transport",
+          "transport_coordinator"
+        ],
+        "url": "tripweave_transport"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_transport",
+      "compare_transport_options"
+    ]
+  }
+}

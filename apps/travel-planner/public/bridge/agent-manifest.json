@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "tripweave_planner"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

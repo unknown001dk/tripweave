@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tripweave_transport",
+      "front_man": "transport_coordinator",
+      "aliases": [
+        "tripweave_transport",
+        "transport_coordinator"
+      ],
+      "url": "tripweave_transport"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

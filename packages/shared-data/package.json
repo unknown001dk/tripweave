@@ -1,0 +1,13 @@
+{
+  "name": "@tripweave/shared-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./hotels": "./src/hotels.js",
+    "./transport": "./src/transport.js",
+    "./tourism": "./src/tourism.js",
+    "./restaurants": "./src/restaurants.js",
+    "./destinations": "./src/destinations.js"
+  }
+}

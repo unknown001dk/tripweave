@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "tripweave_restaurant"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

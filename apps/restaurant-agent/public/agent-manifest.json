@@ -1,0 +1,78 @@
+{
+  "brand": "TripWeave Restaurant Agent",
+  "networks": [
+    {
+      "name": "tripweave_restaurant",
+      "front_man": "dining_curator",
+      "hocon": "./tripweave_restaurant.network.json",
+      "description": "Discover restaurants, cuisines, dietary options, and indicative menus across South India.",
+      "tags": [
+        "agentified-website",
+        "travel",
+        "restaurants"
+      ],
+      "sample_queries": [
+        "Find vegetarian and Jain-friendly restaurants in Ooty.",
+        "Show the menu and indicative prices for Earl's Secret in Ooty.",
+        "Recommend budget dining in Coimbatore under 600 INR for two.",
+        "Can you reserve a live table for 7 PM tonight?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tripweave_restaurant",
+    "front_man": "dining_curator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#059669"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tripweave_restaurant",
+        "front_man": "dining_curator",
+        "aliases": [
+          "tripweave_restaurant",
+          "dining_curator"
+        ],
+        "url": "tripweave_restaurant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_restaurants",
+      "get_restaurant_menu"
+    ]
+  }
+}
